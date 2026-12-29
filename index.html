@@ -166,7 +166,7 @@
           <div style="font-size: 17px; font-weight: 600; color: #ffffff; margin: 2px 0;">--- --- ---</div>
           <div style="font-size: 13px; color: #cbd5e1;">--- --- ---</div>
         </div>
-        <button onclick="navigator.clipboard.writeText('09695204506'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy', 1500);" style="background: rgba(245, 197, 66, 0.15); color: #f5c542; border: 1px solid #f5c542; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;">Copy</button>
+        <button onclick="navigator.clipboard.writeText('-----------'); this.textContent='Copied!'; setTimeout(()=>this.textContent='Copy', 1500);" style="background: rgba(245, 197, 66, 0.15); color: #f5c542; border: 1px solid #f5c542; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer;">Copy</button>
       </div>
     </div>
 
@@ -316,6 +316,11 @@
       tabsEl.innerHTML = categories.map(cat =>
         `<button class="tab ${cat === activeCat ? "active" : ""}" onclick="setCat('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
       ).join("");
+      if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        tabsEl.querySelectorAll(".tab").forEach((btn) => {
+          btn.addEventListener("mouseenter", () => btn.click());
+        });
+      }
     }
 
     function setCat(cat) {
