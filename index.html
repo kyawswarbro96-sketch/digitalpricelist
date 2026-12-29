@@ -80,15 +80,21 @@
    
       border-color: transparent;
     }
-    .grid {
+   .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
       gap: 16px;
+      align-items: stretch;
     }
     .card {
       background: var(--card);
-     border: 2.5px solid #ffd700;
+      border: 2.5px solid #ffd700;
       border-radius: 16px;
+      padding: 18px;
+      height: 100%;
+      min-height: 220px;
+      height: 100%;
+      min-height: 220px;
       padding: 18px;
       box-shadow: 0 0 14px rgba(255, 215, 0, 0.45), 0 8px 20px rgba(0,0,0,0.45);
       display: flex;
